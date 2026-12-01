@@ -34,6 +34,8 @@ jobs:
           test -s out/images/notebook-640.webp
           test -s out/images/notebook-1200.webp
           test "$(cat out/CNAME)" = "claytonpereira.com"
+      - name: Validate content and SEO
+        run: node scripts/check-export.mjs
       - name: Upload preview
         uses: actions/upload-artifact@v4
         with:
