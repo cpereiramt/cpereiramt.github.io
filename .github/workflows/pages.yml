@@ -1,0 +1,63 @@
+name: Portfolio build and Pages deployment
+on:
+  pull_request:
+    branches: [master]
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install dependencies
+        run: |
+          if test -f package-lock.json; then
+            npm ci --no-audit --no-fund
+          else
+            npm install --no-audit --no-fund
+          fi
+      - run: npm run build
+      - run: npm run typecheck
+      - name: Validate static export
+        run: |
+          test -f out/index.html
+          test -f out/projects/math-assistant/index.html
+          test -f out/projects/hub-da-web/index.html
+          test -s out/images/notebook-640.webp
+          test -s out/images/notebook-1200.webp
+          test "$(cat out/CNAME)" = "claytonpereira.com"
+      - name: Upload preview
+        uses: actions/upload-artifact@v4
+        with:
+          name: portfolio-preview
+          path: out/
+      - name: Upload Pages artifact
+        if: github.ref == 'refs/heads/master' && github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: out/
+  deploy:
+    if: github.ref == 'refs/heads/master' && github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    concurrency:
+      group: portfolio-pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v4
