@@ -3,6 +3,8 @@ import {readFile} from 'node:fs/promises';
 const read=path=>readFile(new URL('../out/'+path,import.meta.url),'utf8');
 const home=await read('index.html');
 assert.match(home,/<html[^>]*lang="en"/);
+assert.match(home,/Professional experience/);
+assert.match(home,/South System \/ PagoNxt/);
 assert.match(home,/Math Assistant/);
 assert.match(home,/Hub da Web/);
 assert.doesNotMatch(home,/Vigilante 8/i);
