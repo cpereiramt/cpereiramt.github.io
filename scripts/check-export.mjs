@@ -14,6 +14,9 @@ for(const slug of ['math-assistant','hub-da-web']){
  assert.match(html,/Architecture overview/);
  assert.ok(html.includes('https://claytonpereira.com/projects/'+slug+'/'));
 }
+const hub=await read('projects/hub-da-web/index.html');
+assert.match(hub,/Product preview/);
+assert.ok((await readFile(new URL('../out/images/projects/hub-da-web-tools.webp',import.meta.url))).length > 0);
 const sitemap=await read('sitemap.xml');
 assert.ok(sitemap.includes('/projects/math-assistant/')&&sitemap.includes('/projects/hub-da-web/'));
 assert.match(await read('robots.txt'),/Sitemap: https:\/\/claytonpereira.com\/sitemap.xml/);

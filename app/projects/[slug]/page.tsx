@@ -16,6 +16,26 @@ export default async function Project({params}:Props){
  return <><a className="skip" href="#main">Skip to content</a><header className="shell nav"><a className="brand" href="/">CP<span>.</span></a><div className="nav-actions"><a className="text-link" href="/#projects">← Portfolio</a><ThemeToggle/></div></header><main id="main" className="shell case-study">
  <p className="eyebrow">CASE STUDY / {p.type}</p><h1>{p.title}</h1><p className="lead">{p.summary}</p><div className="tags">{p.stack.map(s=><span key={s}>{s}</span>)}</div><div className="actions">{p.links.map(l=><a key={l.url} className="secondary" href={l.url}>{l.label}<ArrowUpRight size={16}/></a>)}</div>
  <section className="section"><h2>Problem &amp; solution</h2><div className="skills"><article className="panel"><h3>Problem</h3><p>{p.problem}</p></article><article className="panel"><h3>Solution</h3><p>{p.solution}</p></article></div></section>
+ {p.screenshot && (
+   <section className="section" aria-labelledby="product-preview">
+     <h2 id="product-preview">Product preview</h2>
+     <figure className="product-screenshot">
+       <img
+         src={p.screenshot.src}
+         alt={p.screenshot.alt}
+         width={p.screenshot.width}
+         height={p.screenshot.height}
+         loading="lazy"
+         decoding="async"
+       />
+       <figcaption>
+         <a className="text-link" href={p.screenshot.url}>
+           {p.screenshot.linkLabel} <ArrowUpRight size={16} aria-hidden="true"/>
+         </a>
+       </figcaption>
+     </figure>
+   </section>
+ )}
  <section className="section"><h2>Architecture overview</h2><p>Conceptual view of repository components and responsibilities.</p><ol className="architecture">{p.architecture.map((step,i)=><li key={step}><div className="panel"><span className="eyebrow">LAYER {String(i+1).padStart(2,'0')}</span><h3>{step}</h3></div>{i<p.architecture.length-1&&<ArrowDown aria-hidden="true" className="architecture-arrow" size={20}/>}</li>)}</ol></section>
  <section className="section"><h2>Engineering decisions</h2><div className="skills">{p.decisions.map(d=><article className="panel" key={d.title}><h3>{d.title}</h3><p>{d.detail}</p></article>)}</div></section>
  <section className="section"><h2>Infrastructure &amp; delivery</h2><p>{p.delivery}</p><h2>Roadmap</h2><p>{p.roadmap}</p></section>
