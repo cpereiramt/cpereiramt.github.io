@@ -13,24 +13,25 @@ export async function generateMetadata({params}:Props):Promise<Metadata>{
 }
 export default async function Project({params}:Props){
  const {slug}=await params; const p=projects.find(x=>x.slug===slug); if(!p)notFound();
+ const screenshot = 'screenshot' in p ? p.screenshot : undefined;
  return <><a className="skip" href="#main">Skip to content</a><header className="shell nav"><a className="brand" href="/">CP<span>.</span></a><div className="nav-actions"><a className="text-link" href="/#projects">← Portfolio</a><ThemeToggle/></div></header><main id="main" className="shell case-study">
  <p className="eyebrow">CASE STUDY / {p.type}</p><h1>{p.title}</h1><p className="lead">{p.summary}</p><div className="tags">{p.stack.map(s=><span key={s}>{s}</span>)}</div><div className="actions">{p.links.map(l=><a key={l.url} className="secondary" href={l.url}>{l.label}<ArrowUpRight size={16}/></a>)}</div>
  <section className="section"><h2>Problem &amp; solution</h2><div className="skills"><article className="panel"><h3>Problem</h3><p>{p.problem}</p></article><article className="panel"><h3>Solution</h3><p>{p.solution}</p></article></div></section>
- {p.screenshot && (
+ {screenshot && (
    <section className="section" aria-labelledby="product-preview">
      <h2 id="product-preview">Product preview</h2>
      <figure className="product-screenshot">
        <img
-         src={p.screenshot.src}
-         alt={p.screenshot.alt}
-         width={p.screenshot.width}
-         height={p.screenshot.height}
+         src={screenshot.src}
+         alt={screenshot.alt}
+         width={screenshot.width}
+         height={screenshot.height}
          loading="lazy"
          decoding="async"
        />
        <figcaption>
-         <a className="text-link" href={p.screenshot.url}>
-           {p.screenshot.linkLabel} <ArrowUpRight size={16} aria-hidden="true"/>
+         <a className="text-link" href={screenshot.url}>
+           {screenshot.linkLabel} <ArrowUpRight size={16} aria-hidden="true"/>
          </a>
        </figcaption>
      </figure>
