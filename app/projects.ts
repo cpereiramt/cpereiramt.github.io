@@ -25,6 +25,14 @@ export const projects = [
     type: 'Technical publishing platform',
     summary: 'A bilingual technical publishing platform with practical tutorials, developer utilities and an automated static delivery pipeline.',
     stack: ['Next.js', 'Tailwind CSS', 'AWS S3', 'CloudFront', 'GitHub Actions'],
+    screenshot: {
+      src: '/images/projects/hub-da-web-tools.webp',
+      alt: 'Hub da Web’s Developer Tools catalog, showing utilities for JSON, Base64, timestamps and JWTs',
+      width: 1025,
+      height: 415,
+      url: 'https://hubdaweb.com.br/en/tools/',
+      linkLabel: 'Explore the developer tools'
+    },
     problem: 'Developers need practical, searchable troubleshooting guides and lightweight tools. Maintaining publishing quality and discoverability becomes harder as the content library grows.',
     solution: 'A static Next.js platform organizes technical content and developer utilities, with English routes, sitemap generation and an editorial validation pipeline.',
     architecture: ['Markdown content and developer tools', 'Next.js static build and route validation', 'GitHub Actions editorial and automated tests', 'Amazon S3 and CloudFront delivery'],

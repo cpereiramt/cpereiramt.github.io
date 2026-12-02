@@ -34,3 +34,20 @@
     to { transform: translateY(0); }
   }
 }
+
+.product-screenshot {
+  margin: 0;
+}
+
+.product-screenshot img {
+  display: block;
+  width: 100%;
+  max-width: 1025px;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: .9rem;
+}
+
+.product-screenshot figcaption {
+  margin-top: .75rem;
+}
