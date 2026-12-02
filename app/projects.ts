@@ -4,7 +4,7 @@ export const projects = [
     title: 'Math Assistant',
     type: 'Software product',
     summary: 'A formula execution and discovery platform with reusable mathematical expressions, a visual formula builder and versioned moderation.',
-    stack: ['Java 21', 'Spring Boot', 'MongoDB', 'React', 'Vite', 'Expo'],
+    stack: ['Java 21', 'Spring Boot', 'MongoDB', 'React', 'Vite'],
     problem: 'Mathematical formulas are often scattered across documents and calculators. The goal is to make formulas reusable, discoverable and executable through a consistent interface.',
     solution: 'A Spring Boot API separates formula definition from execution. Fixed and variadic inputs share one execution endpoint. Users can define private formulas using text or a visual expression tree, and administrative endpoints support review and version history.',
     architecture: ['React / Vite web client', 'Spring Boot REST API and authentication', 'Formula engine, discovery and moderation services', 'MongoDB: formulas, versions and social data'],
@@ -14,9 +14,9 @@ export const projects = [
       { title: 'Moderation and version history', detail: 'Separate administrative approval, rejection and revision endpoints support controlled publication and historical versions.' },
       { title: 'Query design and testing', detail: 'Compound indexes support scoped search and discovery; service tests cover hybrid inputs, search and social interactions.' }
     ],
-    delivery: 'The Gradle project targets Java 21 and Spring Boot. The web client uses React, Vite and KaTeX; a separate Expo application is also available. Deployment workflows exist for AWS EC2 and Google Cloud Run. This description documents repository capabilities, not a verified production topology.',
+    delivery: 'The Gradle project targets Java 21 and Spring Boot. The web client uses React, Vite and KaTeX. Deployment workflows exist for AWS EC2 and Google Cloud Run. This description documents repository capabilities, not a verified production topology.',
     roadmap: 'Subscription billing, deeper product analytics and a possible relational database migration remain topics for evaluation. No revenue or usage metrics are claimed.',
-    links: [{ label: 'Backend source', url: 'https://github.com/cpereiramt/Math-assistant' }, { label: 'Web frontend', url: 'https://github.com/cpereiramt/math-assistant-ui-web' }, { label: 'Expo application', url: 'https://github.com/cpereiramt/math-assistant-ui' }],
+    links: [{ label: 'Backend source', url: 'https://github.com/cpereiramt/Math-assistant' }, { label: 'Web frontend', url: 'https://github.com/cpereiramt/math-assistant-ui-web' }],
     evidence: [{label:'Backend documentation',url:'https://github.com/cpereiramt/Math-assistant/blob/main/README.md'},{label:'Gradle configuration',url:'https://github.com/cpereiramt/Math-assistant/blob/main/build.gradle'},{label:'Web client dependencies',url:'https://github.com/cpereiramt/math-assistant-ui-web/blob/main/package.json'}]
   },
   {
