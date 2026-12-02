@@ -1,6 +1,28 @@
 import ThemeToggle from './theme-toggle';
 import { ArrowDownRight, ArrowUpRight, Cloud, Database, Github, Linkedin, Server, Workflow } from 'lucide-react';
 import { projects } from './projects';
+const profile = {
+  name: 'Clayton Pereira',
+  jobTitle: 'Senior Software Engineer',
+  url: 'https://claytonpereira.com/',
+  linkedin: 'https://www.linkedin.com/in/clayton-pereira-96071797/',
+  github: 'https://github.com/cpereiramt'
+};
+
+const profileSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfilePage',
+  url: profile.url,
+  inLanguage: 'en',
+  mainEntity: {
+    '@type': 'Person',
+    name: profile.name,
+    jobTitle: profile.jobTitle,
+    url: profile.url,
+    sameAs: [profile.linkedin, profile.github]
+  }
+};
+
 const skills = [
   { title: 'Backend engineering', icon: Server, items: 'Java · Spring Boot · Spring Batch · REST APIs' },
   { title: 'Distributed systems', icon: Workflow, items: 'Microservices · Messaging · Event-driven processing' },
@@ -8,11 +30,16 @@ const skills = [
   { title: 'Cloud & full-stack', icon: Cloud, items: 'AWS · Docker · CI/CD · React · Next.js' }
 ];
 export default function Home() {
-  return <><a className="skip" href="#main">Skip to content</a>
+  return <>
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(profileSchema).replace(/</g, '\\u003c') }}
+    />
+    <a className="skip" href="#main">Skip to content</a>
     <header className="shell nav"><a className="brand" href="#home" aria-label="Clayton Pereira home">CP<span>.</span></a><nav aria-label="Main navigation"><a href="#about">About</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#contact">Contact</a><ThemeToggle/></nav></header>
     <main id="main" className="shell">
       <section id="home" className="hero" aria-labelledby="hero-title">
-        <div className="hero-copy"><p className="eyebrow">SOFTWARE ENGINEERING / BRAZIL</p><h1 id="hero-title">Clayton Pereira<span>.</span></h1><h2>Senior Software Engineer</h2><p className="lead">I build Java and Spring Boot services, data pipelines, and full-stack products.</p><div className="actions"><a className="primary" href="#projects">View projects <ArrowDownRight size={18}/></a><a className="secondary" href="https://www.linkedin.com/in/clayton-pereira-96071797/">Connect on LinkedIn <ArrowUpRight size={16}/></a></div></div>
+        <div className="hero-copy"><p className="eyebrow">SOFTWARE ENGINEERING / BRAZIL</p><h1 id="hero-title">{profile.name}<span>.</span></h1><h2>{profile.jobTitle}</h2><p className="lead">I build Java and Spring Boot services, data pipelines, and full-stack products.</p><div className="actions"><a className="primary" href="#projects">View projects <ArrowDownRight size={18}/></a><a className="secondary" href={profile.linkedin}>Connect on LinkedIn <ArrowUpRight size={16}/></a></div></div>
         <div className="hero-photo" aria-hidden="true">
           <picture>
             <img
@@ -41,11 +68,11 @@ export default function Home() {
             <p>Built web application features across React interfaces, Node.js services and REST APIs, with experience integrating relational and document databases.</p>
           </article>
         </div>
-        <a className="text-link" href="https://www.linkedin.com/in/clayton-pereira-96071797/">
+        <a className="text-link" href={profile.linkedin}>
           View career history on LinkedIn <ArrowUpRight size={16} aria-hidden="true"/>
         </a>
       </section>
       <section id="projects" className="section"><h2>Selected projects</h2><div className="projects">{projects.map(p=><article className="panel project" key={p.slug}><p className="eyebrow">{p.type}</p><h3>{p.title}</h3><p>{p.summary}</p><div className="tags">{p.stack.map(s=><span key={s}>{s}</span>)}</div><a className="text-link" href={'/projects/'+p.slug+'/'} aria-label={'Read case study: ' + p.title}>Read case study <ArrowUpRight size={16}/></a></article>)}</div></section>
-      <section id="contact" className="section contact"><h2>Let's connect.</h2><p>View projects and professional profile.</p><div className="actions"><a className="primary" href="https://www.linkedin.com/in/clayton-pereira-96071797/"><Linkedin size={18}/> LinkedIn</a><a className="secondary" href="https://github.com/cpereiramt"><Github size={18}/> GitHub</a></div></section>
+      <section id="contact" className="section contact"><h2>Let's connect.</h2><p>View projects and professional profile.</p><div className="actions"><a className="primary" href={profile.linkedin}><Linkedin size={18}/> LinkedIn</a><a className="secondary" href={profile.github}><Github size={18}/> GitHub</a></div></section>
     </main><footer className="shell footer">© {new Date().getFullYear()} Clayton Pereira</footer></>;
 }

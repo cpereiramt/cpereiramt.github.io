@@ -4,6 +4,17 @@ const read=path=>readFile(new URL('../out/'+path,import.meta.url),'utf8');
 const home=await read('index.html');
 assert.match(home,/<html[^>]*lang="en"/);
 assert.match(home,/Professional experience/);
+const jsonLd = home.match(/<script[^>]*type="application\/ld\+json"[^>]*>([^<]+)<\/script>/);
+assert.ok(jsonLd, 'Missing profile JSON-LD in the homepage export');
+const profile = JSON.parse(jsonLd[1]);
+assert.equal(profile['@type'], 'ProfilePage');
+assert.equal(profile.mainEntity['@type'], 'Person');
+assert.equal(profile.mainEntity.name, 'Clayton Pereira');
+assert.equal(profile.url, 'https://claytonpereira.com/');
+assert.deepEqual(profile.mainEntity.sameAs, [
+  'https://www.linkedin.com/in/clayton-pereira-96071797/',
+  'https://github.com/cpereiramt'
+]);
 assert.match(home,/South System \/ PagoNxt/);
 assert.match(home,/Math Assistant/);
 assert.match(home,/Hub da Web/);
