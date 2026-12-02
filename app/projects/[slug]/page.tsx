@@ -16,7 +16,7 @@ export default async function Project({params}:Props){
  return <><a className="skip" href="#main">Skip to content</a><header className="shell nav"><a className="brand" href="/">CP<span>.</span></a><div className="nav-actions"><a className="text-link" href="/#projects">← Portfolio</a><ThemeToggle/></div></header><main id="main" className="shell case-study">
  <p className="eyebrow">CASE STUDY / {p.type}</p><h1>{p.title}</h1><p className="lead">{p.summary}</p><div className="tags">{p.stack.map(s=><span key={s}>{s}</span>)}</div><div className="actions">{p.links.map(l=><a key={l.url} className="secondary" href={l.url}>{l.label}<ArrowUpRight size={16}/></a>)}</div>
  <section className="section"><h2>Problem &amp; solution</h2><div className="skills"><article className="panel"><h3>Problem</h3><p>{p.problem}</p></article><article className="panel"><h3>Solution</h3><p>{p.solution}</p></article></div></section>
- {'screenshot' in p && (
+ {p.screenshot && (
    <section className="section" aria-labelledby="product-preview">
      <h2 id="product-preview">Product preview</h2>
      <figure className="product-screenshot">
